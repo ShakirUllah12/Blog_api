@@ -101,8 +101,8 @@ const server = app.listen(PORT, () => {
 // Handle unhandled promise rejections
 process.on('unhandledRejection', (err, promise) => {
   console.error(`Unhandled Rejection Error: ${err.message}`);
-  // Close server & exit process
-  server.close(() => process.exit(1));
+  // Close server gracefully without crashing the serverless container
+  server.close();
 });
 
 module.exports = app;
